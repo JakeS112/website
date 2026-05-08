@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baseball Player Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Baseball Player Tracker</h1>
+
+    <div class="player-form">
+      <input type="text" id="playerName" placeholder="Player Name">
+      <input type="text" id="playerPosition" placeholder="Position">
+      <button id="addPlayerBtn">Add Player</button>
+    </div>
+
+    <div id="playersContainer"></div>
+
+    <!-- Modal -->
+    <div id="playerModal" class="modal hidden">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2 id="modalPlayerName"></h2>
+        <p id="modalPlayerPosition"></p>
+
+        <!-- Tabs -->
+        <div class="tabs">
+          <button class="tab-button active" data-tab="metrics">Metrics</button>
+          <button class="tab-button" data-tab="workouts">Workouts</button>
+          <button class="tab-button" data-tab="videos">Videos</button>
+        </div>
+
+        <!-- Metrics Tab -->
+        <div class="tab-content" id="tab-metrics">
+          <h3>Add Metrics</h3>
+          <input type="number" id="metricVelocity" placeholder="Velocity">
+          <input type="number" id="metricExit" placeholder="Exit Velocity">
+          <button id="addMetricsBtn">Add Metrics</button>
+          <canvas id="metricsChart" width="400" height="200"></canvas>
+        </div>
+
+        <!-- Workouts Tab -->
+        <div class="tab-content hidden" id="tab-workouts">
+          <h3>Add Workout</h3>
+          <input type="text" id="workoutNameInput" placeholder="Workout Name">
+          <button id="addWorkoutBtn">Add Workout</button>
+
+          <div id="workoutsContainer"></div>
+        </div>
+
+        <!-- Videos Tab -->
+        <div class="tab-content hidden" id="tab-videos">
+          <h3>Videos</h3>
+          <input type="text" id="videoInput" placeholder="Video URL">
+          <button id="addVideoBtn">Add Video</button>
+          <ul id="videoList"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
